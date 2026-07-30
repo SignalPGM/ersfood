@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ers food — 6-mikrorayonda tezkor fastfud</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Top Announcement Bar -->
+    <div class="announcement-bar">
+        <div class="container announcement-content">
+            <span><i class="fa-solid fa-clock text-amber"></i> Ish vaqti: <strong>9:00 - 01:00</strong> | Yetkazib berish: <strong>6-mikrorayon</strong> bo'ylab!</span>
+            <a href="tel:+9987986606" class="top-phone"><i class="fa-solid fa-phone"></i> +998 79 866 06</a>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <span class="logo-icon"><i class="fa-solid fa-burger"></i></span>
+                ers <span>food</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="#hero" class="active">Bosh sahifa</a>
+                <a href="#menu">Menyu</a>
+                <a href="#about">Biz haqimizda</a>
+                <a href="#contacts">Aloqa</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="tel:+9987986606" class="phone-btn">
+                    <i class="fa-solid fa-phone"></i>
+                    <span class="phone-num">+998 79 866 06</span>
+                </a>
+                <button class="cart-trigger" id="cartBtn" aria-label="Savat">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="hero">
+        <div class="hero-overlay"></div>
+        <div class="container hero-container">
+            <div class="hero-badge">
+                <i class="fa-solid fa-location-dot"></i> 6-mikrorayon • Ish vaqti: 9:00 - 01:00
+            </div>
+            <h1 class="hero-title">Mazzali burger va lavashlar <span>ers food</span> da</h1>
+            <p class="hero-subtitle">
+                Tumanimizdagi eng mazali va sershira fastfud. Mehr bilan tayyorlaymiz va eshigingizgacha tezda yetkazamiz!
+            </p>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn btn-primary btn-glow">
+                    <i class="fa-solid fa-utensils"></i> Menyuni ko'rish
+                </a>
+                <button class="btn btn-outline" id="checkDeliveryBtn">
+                    <i class="fa-solid fa-motorcycle"></i> Manzilni tekshirish
+                </button>
+            </div>
+            
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-num">15-25</div>
+                    <div class="stat-label">Daqiqa yetkazish</div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <div class="stat-num">100%</div>
+                    <div class="stat-label">Taza mahsulotlar</div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <div class="stat-num">4.9 ★</div>
+                    <div class="stat-label">Mijozlar bahosi</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Controls Bar: Categories & Search -->
+    <section class="menu-section" id="menu">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Bizning <span>menyu</span></h2>
+                <p class="section-desc">Sevimli taomlaringizni tanlang va tezkor buyurtma bering</p>
+            </div>
+
+            <!-- Search and Filter Bar -->
+            <div class="filter-controls">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="searchInput" placeholder="Menyu bo'yicha qidiruv (lavash, chizburger, hot-dog, qazi)...">
+                    <button id="clearSearch" class="clear-btn" style="display: none;"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+
+                <div class="category-tabs" id="categoryTabs">
+                    <button class="cat-tab active" data-category="all">
+                        <i class="fa-solid fa-fire"></i> Barcha taomlar
+                    </button>
+                    <button class="cat-tab" data-category="lavash">
+                        <i class="fa-solid fa-scroll"></i> Lavashlar
+                    </button>
+                    <button class="cat-tab" data-category="burgers">
+                        <i class="fa-solid fa-burger"></i> Burgerlar
+                    </button>
+                    <button class="cat-tab" data-category="hotdogs">
+                        <i class="fa-solid fa-hotdog"></i> Xot-doglar
+                    </button>
+                    <button class="cat-tab" data-category="kabob">
+                        <i class="fa-solid fa-drumstick-bite"></i> Non Kabob
+                    </button>
+                    <button class="cat-tab" data-category="drinks">
+                        <i class="fa-solid fa-mug-hot"></i> Ichimliklar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Menu Grid -->
+            <div class="menu-grid" id="menuGrid">
+                <!-- Dynamic cards rendered by JS -->
+            </div>
+            
+            <div class="no-results" id="noResults" style="display: none;">
+                <i class="fa-solid fa-cookie-bite"></i>
+                <h3>Hech narsa topilmadi</h3>
+                <p>Qidiruv so'zini o'zgartiring yoki boshqa kategoriyani tanlang</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="features-section" id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Nega aynan <span>ers food</span>?</h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-fire-flame-curved"></i></div>
+                    <h3>Har doim issiq</h3>
+                    <p>Buyurtmangiz tushgandan so'ng tayyorlashni boshlaymiz, tayyorlab qo'yilgan taom yo'q!</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-gauge-high"></i></div>
+                    <h3>6-mikrorayonda tezkor</h3>
+                    <p>Kuryerlarimiz 6-mikrorayon xaritasini a'lo darajada bilishadi va 15-25 daqiqada yetkazishadi.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <h3>100% Halol sifat</h3>
+                    <p>Faqat sertifikatlangan yangi go'sht va eng sara masalliqlardan foydalanamiz.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info & Contacts Section -->
+    <section class="info-section" id="contacts">
+        <div class="container">
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+                    <h3>Manzilimiz</h3>
+                    <p class="info-highlight">6-mikrorayon</p>
+                    <p class="info-sub">Har kuni ishlaymiz: 09:00 - 01:00</p>
+                </div>
+
+                <div class="info-card focus-card">
+                    <div class="info-icon"><i class="fa-solid fa-phone-volume"></i></div>
+                    <h3>Buyurtma telefoni</h3>
+                    <a href="tel:+9987986606" class="phone-link">+998 79 866 06</a>
+                    <p class="info-sub">Qo'ng'iroqlar va buyurtmalarni qabul qilamiz</p>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon"><i class="fa-solid fa-truck-fast"></i></div>
+                    <h3>Yetkazib berish hududi</h3>
+                    <p class="info-highlight">Faqat 6-mikrorayon</p>
+                    <p class="info-sub">Tez, qulay va har doim o'z vaqtida</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <div class="footer-logo">ers <span>food</span></div>
+            <p class="footer-desc">6-mikrorayondagi №1 Fastfud. Mazali, sershira va tez!</p>
+            <div class="footer-copy">
+                &copy; 2026 ers food. Barcha huquqlar himoyalangan.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Drawer Slide-over -->
+    <div class="cart-drawer-backdrop" id="cartBackdrop"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3><i class="fa-solid fa-basket-shopping text-amber"></i> Sizning buyurtmangiz</h3>
+            <button class="cart-close" id="cartCloseBtn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <div class="cart-body" id="cartItemsContainer">
+            <!-- Dynamic Cart Items -->
+        </div>
+
+        <div class="cart-footer" id="cartFooter">
+            <div class="cart-summary-line">
+                <span>Jami taomlar:</span>
+                <span id="cartTotalItemsCount">0</span>
+            </div>
+            <div class="cart-summary-line delivery-line">
+                <span>Yetkazib berish (6 mkr):</span>
+                <span class="free-badge">BEPUL</span>
+            </div>
+            <div class="cart-summary-line total-line">
+                <span>To'lov uchun:</span>
+                <span id="cartTotalPrice" class="total-price-num">0 so'm</span>
+            </div>
+
+            <div class="order-form-mini">
+                <label for="addressInput"><i class="fa-solid fa-house"></i> Uy / Xonadon (6-mikrorayon):</label>
+                <input type="text" id="addressInput" placeholder="Masalan: 14-uy, 25-xonadon" required>
+            </div>
+
+            <div class="cart-actions">
+                <button class="btn btn-primary btn-block" id="submitOrderBtn">
+                    <i class="fa-solid fa-paper-plane"></i> Telefon orqali buyurtma berish
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div class="modal-overlay" id="productModal">
+        <div class="modal-card">
+            <button class="modal-close" id="modalCloseBtn"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-content-wrapper" id="modalContent">
+                <!-- Rendered dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Delivery Checker Modal -->
+    <div class="modal-overlay" id="deliveryCheckerModal">
+        <div class="modal-card modal-sm">
+            <button class="modal-close" id="deliveryModalCloseBtn"><i class="fa-solid fa-xmark"></i></button>
+            <div class="delivery-check-content">
+                <div class="check-icon"><i class="fa-solid fa-motorcycle"></i></div>
+                <h3>Yetkazib berish hududini tekshirish</h3>
+                <p>Xizmatimiz taomlar issiq va tez yetib borishi uchun <strong>faqat 6-mikrorayon bo'ylab</strong> ishlaydi!</p>
+                <div class="check-form">
+                    <input type="text" id="checkAddressInput" placeholder="6-mikrorayondagi uyingiz raqamini kiriting...">
+                    <button class="btn btn-primary" id="doCheckAddressBtn">Tekshirish</button>
+                </div>
+                <div class="check-result" id="checkResult"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
